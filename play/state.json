@@ -3,6 +3,14 @@
     "colour": "green",
     "by": "ali-awan-7359"
   },
-  "moves": [],
-  "goats": []
+  "moves": [
+    [
+      "d3",
+      "d2",
+      "ali-awan-7359"
+    ]
+  ],
+  "goats": [
+    "ali-awan-7359"
+  ]
 }
