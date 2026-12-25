@@ -1,0 +1,29 @@
+name: Play
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+# One turn at a time.
+concurrency: play
+
+jobs:
+  play:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'puzzle') || startsWith(github.event.issue.title, 'eye') || startsWith(github.event.issue.title, 'goat')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node play/play.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

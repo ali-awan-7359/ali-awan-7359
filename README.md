@@ -1,4 +1,9 @@
-<a href="https://ali-awan.vercel.app"><img src="assets/eye.svg" width="100%" alt="An eye that looks around and blinks, with Muhammad Ali Awan written in the pupil"></a>
+<!-- eye -->
+<a href="https://ali-awan.vercel.app"><img src="assets/eye-green.svg" width="100%" alt="An eye that looks around and blinks, with Muhammad Ali Awan written in the pupil"></a>
+
+<p align="center">My eye is green because <a href="https://github.com/ali-awan-7359">ali-awan-7359</a> picked it. Pick another:</p>
+<p align="center"><a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=eye%3A%20green&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/iris-green.svg" width="56" height="56" alt="Make it green"></a>&nbsp;&nbsp;<a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=eye%3A%20blue&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/iris-blue.svg" width="56" height="56" alt="Make it blue"></a>&nbsp;&nbsp;<a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=eye%3A%20hazel&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/iris-hazel.svg" width="56" height="56" alt="Make it hazel"></a>&nbsp;&nbsp;<a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=eye%3A%20brown&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/iris-brown.svg" width="56" height="56" alt="Make it brown"></a></p>
+<!-- /eye -->
 
 I'm Muhammad Ali Awan, Ali for short, a full-stack software engineer from Pakistan. I work at Vereon Nexus, building enterprise web applications in TypeScript, Next.js and Kotlin.
 
@@ -35,6 +40,27 @@ For my final year project I tracked eyes through a webcam to help detect dyslexi
   </tr>
 </table>
 
+## Play a move
+
+This is my 4 Pawn Puzzle, and everyone who visits plays the same game. Capture all four black pawns. Only White moves, and only the knight can jump the gap. Click a green marker, press **Create** on the page that opens, and the board changes for everybody about half a minute later.
+
+<!-- puzzle -->
+<p align="center">
+<img src="assets/board/light-bp.svg" width="76" height="76" align="top" alt="a6"><img src="assets/board/dark-bp.svg" width="76" height="76" align="top" alt="b6"><img src="assets/board/light-bp.svg" width="76" height="76" align="top" alt="c6"><img src="assets/board/dark-bp.svg" width="76" height="76" align="top" alt="d6"><br>
+<img src="assets/board/gap.svg" width="76" height="76" align="top" alt=""><img src="assets/board/gap.svg" width="76" height="76" align="top" alt=""><img src="assets/board/gap.svg" width="76" height="76" align="top" alt=""><img src="assets/board/gap.svg" width="76" height="76" align="top" alt=""><br>
+<img src="assets/board/light-wb.svg" width="76" height="76" align="top" alt="a4"><img src="assets/board/dark-wb.svg" width="76" height="76" align="top" alt="b4"><img src="assets/board/light-wb.svg" width="76" height="76" align="top" alt="c4"><img src="assets/board/dark-wb.svg" width="76" height="76" align="top" alt="d4"><br>
+<img src="assets/board/dark-wr.svg" width="76" height="76" align="top" alt="a3"><img src="assets/board/light-wr.svg" width="76" height="76" align="top" alt="b3"><img src="assets/board/dark-wr.svg" width="76" height="76" align="top" alt="c3"><img src="assets/board/light-wr.svg" width="76" height="76" align="top" alt="d3"><br>
+<img src="assets/board/light-wp.svg" width="76" height="76" align="top" alt="a2"><img src="assets/board/dark-wp.svg" width="76" height="76" align="top" alt="b2"><img src="assets/board/light-wp.svg" width="76" height="76" align="top" alt="c2"><a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=puzzle%3A%20d3d2&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/board/dark-empty-go.svg" width="76" height="76" align="top" alt="d2"></a><br>
+<img src="assets/board/gap.svg" width="76" height="76" align="top" alt=""><img src="assets/board/gap.svg" width="76" height="76" align="top" alt=""><img src="assets/board/gap.svg" width="76" height="76" align="top" alt=""><img src="assets/board/light-wn.svg" width="76" height="76" align="top" alt="d1">
+</p>
+
+<p align="center">4 pawns left after 0 moves. It can still be won in 25.</p>
+
+<h4 align="center">Pick a move</h4>
+<p align="center"><a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=puzzle%3A%20d3d2&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile.">Rook d3 to d2</a></p>
+<p align="center"><a href="https://4pawnpuzzle.vercel.app">Play it alone</a></p>
+<!-- /puzzle -->
+
 ## What I work with
 
 | | |
@@ -47,6 +73,10 @@ For my final year project I tracked eyes through a webcam to help detect dyslexi
 
 ## The road home
 
-<a href="https://ali-awan.vercel.app/#work"><img src="assets/road.svg" width="100%" alt="A black Prado driving the Karakoram Highway from Skardu to a snowy Khunjerab Pass"></a>
+This is the Karakoram Highway, from Skardu to the Chinese border. Leave a goat and it stands by the road with your name on it.
 
-Skardu to the Chinese border, from day to a snowy night. [Drive it yourself](https://ali-awan.vercel.app/#work).
+<!-- road -->
+<a href="https://ali-awan.vercel.app/#work"><img src="assets/road-7.svg" width="100%" alt="A black Prado driving the Karakoram Highway from Skardu to a snowy Khunjerab Pass, past goats named after visitors"></a>
+
+<p align="center"><b><a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=goat&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile.">Leave your goat by the road</a></b> · <a href="https://ali-awan.vercel.app/#work">Drive it yourself</a></p>
+<!-- /road -->
