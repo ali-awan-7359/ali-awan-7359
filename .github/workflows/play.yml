@@ -14,7 +14,7 @@ concurrency: play
 
 jobs:
   play:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'puzzle') || startsWith(github.event.issue.title, 'eye') || startsWith(github.event.issue.title, 'goat')
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'puzzle') || startsWith(github.event.issue.title, 'lens') || startsWith(github.event.issue.title, 'eye') || startsWith(github.event.issue.title, 'goat')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

@@ -5,7 +5,7 @@ import { cell, COLS, isGap, legalMoves, move, movesToWin, pawnsLeft, ROWS, squar
 
 const REPO = "ali-awan-7359/ali-awan-7359";
 const PROFILE = "https://github.com/ali-awan-7359";
-const EYES = ["green", "blue", "hazel", "brown"];
+const COLOURS = ["green", "blue", "hazel", "brown"];
 const PIECES = { wn: "Knight", wb: "Bishop", wr: "Rook", wp: "Pawn" };
 const GOATS = 12;
 const root = new URL("..", import.meta.url).pathname;
@@ -46,10 +46,11 @@ const person = (login) => `<a href="https://github.com/${login}">${login}</a>`;
 /** Applies one command and returns the reply. Only exact commands get this far, never free text. */
 export function apply(state, command, login) {
   const [, game, value = ""] = command;
-  if (game === "eye") {
-    if (!EYES.includes(value)) return "I only come in green, blue, hazel and brown.";
-    state.eye = { colour: value, by: login };
-    return `My eye is ${value} now, and your name is under it.`;
+  // It used to be an eye, and old links still say so.
+  if (game === "lens" || game === "eye") {
+    if (!COLOURS.includes(value)) return "The lens only comes in green, blue, hazel and brown.";
+    state.lens = { colour: value, by: login };
+    return `The lens is ${value} now, and your name is under it.`;
   }
   if (game === "goat") {
     state.goats = [...state.goats.filter((name) => name !== login), login].slice(-GOATS);
@@ -84,11 +85,11 @@ const link = (title) =>
 /** Said next to every button that opens a form, because nobody expects one. */
 const HOW = "GitHub opens a form that's already filled in. Press <b>Create</b>, and it shows up here in about half a minute.";
 
-function eyeSection({ eye }) {
-  const buttons = EYES.map((c) => `<a href="${link(`eye: ${c}`)}"><img src="assets/iris-${c}.svg" width="56" height="56" alt="Make it ${c}"></a>`).join("&nbsp;&nbsp;");
-  return `<a href="https://ali-awan.vercel.app"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/eye-${eye.colour}-still.webp"><img src="assets/eye-${eye.colour}.webp" width="100%" alt="I'm Ali Awan. I build full-stack web apps, and I once taught a webcam to follow eyes. An eye opens, and you fall through its pupil and drive a valley from dawn to moonlight."></picture></a>
+function lensSection({ lens }) {
+  const buttons = COLOURS.map((c) => `<a href="${link(`lens: ${c}`)}"><img src="assets/bead-${c}.svg" width="56" height="56" alt="Make it ${c}"></a>`).join("&nbsp;&nbsp;");
+  return `<a href="https://ali-awan.vercel.app"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/lens-${lens.colour}-still.webp"><img src="assets/lens-${lens.colour}.webp" width="100%" alt="I'm Ali Awan. I build full-stack web apps, and I once taught a webcam to follow eyes. You go through a camera lens into a mountain valley, past a giant chess board, a wall of text, a sentence that won't hold still and a drive through the Karakoram, and end at the moon."></picture></a>
 
-<p align="center">My eye is ${eye.colour} because ${person(eye.by)} picked it. Click a colour to change it for everyone:</p>
+<p align="center">This lens is ${lens.colour} because ${person(lens.by)} picked it. Click a colour to change it for everyone:</p>
 <p align="center">${buttons}</p>`;
 }
 
@@ -178,7 +179,7 @@ const roadSection = (state) => `<a href="${link("goat")}"><img src="${drawRoad(s
 
 export function render(state) {
   let readme = readFileSync(file("README.md"), "utf8");
-  for (const [name, html] of Object.entries({ eye: eyeSection(state), puzzle: puzzleSection(state), road: roadSection(state) })) {
+  for (const [name, html] of Object.entries({ lens: lensSection(state), puzzle: puzzleSection(state), road: roadSection(state) })) {
     readme = readme.replace(new RegExp(`(<!-- ${name} -->)[\\s\\S]*?(<!-- /${name} -->)`), (_, a, b) => `${a}\n${html}\n${b}`);
   }
   writeFileSync(file("README.md"), readme);
@@ -201,7 +202,7 @@ async function main() {
   const issues = process.env.GITHUB_TOKEN ? await github("issues?state=open&sort=created&direction=asc&per_page=50") : [];
   const replies = [];
   for (const issue of issues) {
-    const command = /^(?:(eye|puzzle): ?([a-z0-9]{1,8})|(goat))$/i.exec(issue.title.trim().toLowerCase());
+    const command = /^(?:(lens|eye|puzzle): ?([a-z0-9]{1,8})|(goat))$/i.exec(issue.title.trim().toLowerCase());
     if (!command || issue.pull_request) continue;
     const login = issue.user.login.replace(/[^A-Za-z0-9-]/g, "");
     replies.push([issue.number, apply(state, [null, command[1] ?? command[3], command[2]], login)]);

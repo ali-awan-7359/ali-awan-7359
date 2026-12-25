@@ -1,9 +1,9 @@
-<!-- eye -->
-<a href="https://ali-awan.vercel.app"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/eye-blue-still.webp"><img src="assets/eye-blue.webp" width="100%" alt="I'm Ali Awan. I build full-stack web apps, and I once taught a webcam to follow eyes. An eye opens, and you fall through its pupil and drive a valley from dawn to moonlight."></picture></a>
+<!-- lens -->
+<a href="https://ali-awan.vercel.app"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/lens-blue-still.webp"><img src="assets/lens-blue.webp" width="100%" alt="I'm Ali Awan. I build full-stack web apps, and I once taught a webcam to follow eyes. You go through a camera lens into a mountain valley, past a giant chess board, a wall of text, a sentence that won't hold still and a drive through the Karakoram, and end at the moon."></picture></a>
 
-<p align="center">My eye is blue because <a href="https://github.com/ali-awan-7359">ali-awan-7359</a> picked it. Click a colour to change it for everyone:</p>
-<p align="center"><a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=eye%3A%20green&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/iris-green.svg" width="56" height="56" alt="Make it green"></a>&nbsp;&nbsp;<a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=eye%3A%20blue&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/iris-blue.svg" width="56" height="56" alt="Make it blue"></a>&nbsp;&nbsp;<a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=eye%3A%20hazel&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/iris-hazel.svg" width="56" height="56" alt="Make it hazel"></a>&nbsp;&nbsp;<a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=eye%3A%20brown&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/iris-brown.svg" width="56" height="56" alt="Make it brown"></a></p>
-<!-- /eye -->
+<p align="center">This lens is blue because <a href="https://github.com/ali-awan-7359">ali-awan-7359</a> picked it. Click a colour to change it for everyone:</p>
+<p align="center"><a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=lens%3A%20green&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/bead-green.svg" width="56" height="56" alt="Make it green"></a>&nbsp;&nbsp;<a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=lens%3A%20blue&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/bead-blue.svg" width="56" height="56" alt="Make it blue"></a>&nbsp;&nbsp;<a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=lens%3A%20hazel&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/bead-hazel.svg" width="56" height="56" alt="Make it hazel"></a>&nbsp;&nbsp;<a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=lens%3A%20brown&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/bead-brown.svg" width="56" height="56" alt="Make it brown"></a></p>
+<!-- /lens -->
 
 <p align="center">
 <a href="https://ali-awan.vercel.app"><img src="assets/link-portfolio.svg" height="43" alt="See my portfolio"></a>
@@ -14,19 +14,19 @@
 <a href="https://instagram.com/ali__awan__"><img src="assets/link-instagram.svg" height="43" alt="Instagram"></a>
 </p>
 
-I'm Muhammad Ali Awan, Ali for short, a full-stack software engineer at Vereon Nexus. For my final year project I tracked eyes through a webcam to help detect dyslexia, which is why there's one looking at you. That project grew into [Gaze](https://github.com/ali-awan-7359/gaze), which shows any website what its visitors actually read.
+I'm Muhammad Ali Awan, Ali for short, a full-stack software engineer at Vereon Nexus. For my final year project I tracked eyes through a webcam to help detect dyslexia, which is why my portfolio opens on a camera lens. That project grew into [Gaze](https://github.com/ali-awan-7359/gaze), which shows any website what its visitors actually read.
 
-<a href="https://ali-awan.vercel.app/cv"><img src="assets/hire.svg" width="100%" alt="Hiring? Muhammad Ali Awan, full-stack software engineer in Islamabad. Read my CV."></a>
+<a href="https://ali-awan.vercel.app/cv"><img src="assets/hiring.webp" width="100%" alt="Hiring? Muhammad Ali Awan, full-stack software engineer in Islamabad. Read my CV."></a>
 
-<a href="https://ali-awan.vercel.app/work/gaze"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-gaze-still.webp"><img src="assets/tile-gaze.webp" width="100%" alt="Gaze turns a webcam into a reading heatmap. An eye reads the words 'See what people actually read' and leaves heat on each one."></picture></a>
+<a href="https://ali-awan.vercel.app/work/gaze"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-heat-still.webp"><img src="assets/tile-heat.webp" width="100%" alt="Gaze turns a webcam into a reading heatmap: a curved wall of text where the words being read light up, under the words 'See what people actually read'."></picture></a>
 
 <p align="center"><a href="https://gaze-roan-pi.vercel.app/try">Try Gaze on your own eyes</a> · <a href="https://github.com/ali-awan-7359/gaze">Gaze code</a></p>
 
 <p align="center">
-<a href="https://ali-awan.vercel.app/work/dyslexia-eye-tracking"><img src="assets/tile-reading.svg" width="49%" alt="Spotting dyslexia with an ordinary webcam"></a>
-<a href="https://ali-awan.vercel.app/work/karakoram-trails"><img src="assets/tile-road.webp" width="49%" alt="Karakoram Trails, a travel website you drive through"></a>
-<a href="https://ali-awan.vercel.app/work/4-pawn-puzzle"><img src="assets/tile-chess.svg" width="49%" alt="4 Pawn Puzzle, and a solver that proves the answer takes 25 moves"></a>
-<a href="https://ali-awan.vercel.app"><img src="assets/tile-portfolio.webp" width="49%" alt="This eye has a website: my portfolio, a 3D drive from a pupil to the moon"></a>
+<a href="https://ali-awan.vercel.app/work/dyslexia-eye-tracking"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-letters-still.webp"><img src="assets/tile-letters.webp" width="49%" alt="Spotting dyslexia with an ordinary webcam: a sentence of drifting letters settles until you can read it"></picture></a>
+<a href="https://ali-awan.vercel.app/work/karakoram-trails"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-karakoram-still.webp"><img src="assets/tile-karakoram.webp" width="49%" alt="Karakoram Trails, a travel website you drive through"></picture></a>
+<a href="https://ali-awan.vercel.app/work/4-pawn-puzzle"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-board-still.webp"><img src="assets/tile-board.webp" width="49%" alt="4 Pawn Puzzle on a floating stone board, playing its shortest solution of 25 moves"></picture></a>
+<a href="https://ali-awan.vercel.app"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-lens-still.webp"><img src="assets/tile-lens.webp" width="49%" alt="This lens has a road in it: my portfolio, a 3D drive from dawn to the moon"></picture></a>
 </p>
 
 <p align="center"><a href="https://tourism-website-five-chi.vercel.app">Karakoram Trails, live</a> · <a href="https://4pawnpuzzle.vercel.app">Play the puzzle</a> · <a href="https://github.com/ali-awan-7359/portfolio">Portfolio code</a></p>
