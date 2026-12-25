@@ -11,6 +11,32 @@ const GOATS = 12;
 const root = new URL("..", import.meta.url).pathname;
 const file = (path) => root + path;
 
+const letters = JSON.parse(readFileSync(file("play/letters.json"), "utf8"));
+
+/** Draws words as shapes, because images on GitHub can't load a font. */
+function words(text, x, y, size, { fill = "#fff", weight = 500, end = false } = {}) {
+  const track = size * (weight === 700 ? -0.045 : -0.012);
+  const shapes = [...text].map((c) => letters[weight][c] ?? letters[weight]["?"]);
+  const width = shapes.reduce((sum, [w]) => sum + (w * size) / 100 + track, 0);
+  let at = end ? x - width : x;
+  const paths = shapes.map(([w, d]) => {
+    const path = d && `<path transform="translate(${at.toFixed(1)} ${y}) scale(${size / 100})" d="${d}"/>`;
+    at += (w * size) / 100 + track;
+    return path;
+  });
+  return `<g fill="${fill}">${paths.join("")}</g>`;
+}
+
+const hash = (text) => [...text].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7).toString(36);
+
+/** Writes an image under a name taken from its contents, so nobody is shown a cached old one. */
+function draw(name, svg) {
+  const path = `assets/${name}-${hash(svg)}.svg`;
+  for (const old of readdirSync(file("assets"))) if (new RegExp(`^${name}-\\w+\\.svg$`).test(old)) rmSync(file(`assets/${old}`));
+  writeFileSync(file(path), svg);
+  return path;
+}
+
 const boardAfter = (moves) => moves.reduce((board, [from, to]) => move(board, cell(from), cell(to)), START);
 const person = (login) => `<a href="https://github.com/${login}">${login}</a>`;
 
@@ -63,43 +89,46 @@ function eyeSection({ eye }) {
 function puzzleSection({ moves, solved }) {
   const board = boardAfter(moves);
   const legal = board.flatMap((_, from) => legalMoves(board, from).map((to) => ({ from, to })));
+  const side = `<img src="assets/board/side.svg" width="28%" align="top" alt="">`;
   const rows = Array.from({ length: ROWS }, (_, r) =>
     Array.from({ length: COLS }, (_, c) => {
       const i = r * COLS + c;
-      if (isGap(i)) return `<img src="assets/board/gap.svg" width="76" height="76" align="top" alt="">`;
+      if (isGap(i)) return `<img src="assets/board/gap.svg" width="11%" align="top" alt="">`;
       const here = legal.filter(({ to }) => to === i);
       const name = `${(r + c) % 2 ? "dark" : "light"}-${board[i] ?? "empty"}${here.length ? "-go" : ""}`;
-      const image = `<img src="assets/board/${name}.svg" width="76" height="76" align="top" alt="${squareName(i)}">`;
+      const image = `<img src="assets/board/${name}.svg" width="11%" align="top" alt="${squareName(i)}">`;
       if (!here.length) return image;
       const href = here.length === 1 ? link(`puzzle: ${squareName(here[0].from)}${squareName(i)}`) : "#pick-a-move";
       return `<a href="${href}">${image}</a>`;
     }).join(""),
-  ).join("<br>\n");
+  ).map((row) => side + row + side).join("<br>\n");
 
   const options = legal.map(({ from, to }) =>
     `<a href="${link(`puzzle: ${squareName(from)}${squareName(to)}`)}">${PIECES[board[from]]} ${squareName(from)} to ${squareName(to)}</a>`);
   const best = movesToWin(board);
   const left = pawnsLeft(board);
   const last = moves.at(-1);
-  const status = [
-    `${left} ${left === 1 ? "pawn" : "pawns"} left after ${moves.length} ${moves.length === 1 ? "move" : "moves"}.`,
-    best === null ? "It can't be won from here, so undo a move or restart." : `It can still be won in ${best}.`,
-    last && `${person(last[2])} moved last, ${last[0]} to ${last[1]}.`,
-    solved && `Solved ${solved.count} ${solved.count === 1 ? "time" : "times"}, most recently by ${person(solved.by)} in ${solved.moves} moves.`,
-  ].filter(Boolean).join(" ");
+  const top = draw("top", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 300"><style>.n{transform-origin:1090px 120px;animation:n 2.6s ease-in-out infinite}@keyframes n{50%{transform:scale(1.07)}}@media (prefers-reduced-motion:reduce){.n{animation:none}}</style><path d="M0 300V20Q0 0 20 0H1260Q1280 0 1280 20V300Z" fill="#050505"/>${
+    words("Your move", 56, 138, 118, { weight: 700 })}${
+    words("One game, shared by everyone who visits.", 62, 194, 27)}${
+    words("Click a green marker, then press Create.", 62, 230, 27, { fill: "#a5dabb" })}<g class="n">${
+    words(best === null ? "?" : String(best), 1224, 150, 150, { weight: 700, fill: "#a5dabb", end: true })}</g>${
+    words(best === null ? "Stuck. Undo or restart." : best === 1 ? "move from winning" : "moves from winning", 1224, 194, 25, { end: true })}</svg>`);
+  const news = [
+    last ? `${last[2]} moved last, ${last[0]} to ${last[1]}.` : "Nobody has moved yet.",
+    `${left} ${left === 1 ? "pawn" : "pawns"} left.`,
+    solved ? `Solved ${solved.count} ${solved.count === 1 ? "time" : "times"}.` : "",
+  ].join(" ");
+  const bottom = draw("bottom", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 120"><path d="M0 0H1280V100Q1280 120 1260 120H20Q0 120 0 100Z" fill="#050505"/>${
+    words(news, 62, 74, 25)}${words("Only the knight can jump the gap.", 1224, 74, 25, { fill: "#a5dabb", end: true })}</svg>`);
 
-  return `<p align="center">
-${rows}
-</p>
+  return `<p align="center"><img src="${top}" width="100%" align="top" alt="Your move. ${best === null ? "It can't be won from here" : `${best} moves from winning`}."><br>
+${rows}<br>
+<img src="${bottom}" width="100%" align="top" alt="${news}"></p>
 
-<p align="center">${status}</p>
-
-<h4 align="center">Pick a move</h4>
-<p align="center">${options.join(" · ")}</p>
+<p align="center" id="pick-a-move">${options.join(" · ")}</p>
 <p align="center">${moves.length ? `<a href="${link("puzzle: undo")}">Undo the last move</a> · <a href="${link("puzzle: restart")}">Restart</a> · ` : ""}<a href="https://4pawnpuzzle.vercel.app">Play it alone</a></p>`;
 }
-
-const roadName = ({ goats }) => `road-${goats.join("-").split("").reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7).toString(36)}.svg`;
 
 function drawRoad(state) {
   const goats = state.goats.map((login, n) => {
@@ -108,17 +137,19 @@ function drawRoad(state) {
     const label = login.length > 15 ? `${login.slice(0, 14)}…` : login;
     return `<g transform="translate(${x} ${y})"><g class="graze" style="animation-delay:-${(n * 1.3).toFixed(1)}s"><use href="#goat" transform="rotate(${n % 2 ? 70 : -75}) scale(1.5)"/></g><text y="40"${x > 1050 ? ' class="night"' : ""}>${label}</text></g>`;
   }).join("");
-  for (const old of readdirSync(file("assets"))) if (/^road-\w+\.svg$/.test(old)) rmSync(file(`assets/${old}`));
-  // A new name each time, so nobody is shown a cached road without their goat.
-  writeFileSync(file(`assets/${roadName(state)}`), readFileSync(file("play/road.svg"), "utf8").replace("<!--goats-->", goats));
+  const count = state.goats.length;
+  const title = `<rect y="-170" width="1280" height="170" fill="#050505"/>${
+    words("Leave a goat", 56, -64, 96, { weight: 700 })}${
+    words("It stands by the Karakoram Highway with your name on it.", 62, -22, 25, { fill: "#a5dabb" })}${
+    words(`${count} of ${GOATS} here`, 1224, -64, 40, { end: true })}`;
+  return draw("road", readFileSync(file("play/road.svg"), "utf8").replace("<!--goats-->", goats).replace("<!--title-->", title));
 }
 
-const roadSection = (state) => `<a href="https://ali-awan.vercel.app/#work"><img src="assets/${roadName(state)}" width="100%" alt="A black Prado driving the Karakoram Highway from Skardu to a snowy Khunjerab Pass, past goats named after visitors"></a>
+const roadSection = (state) => `<a href="https://ali-awan.vercel.app/#work"><img src="${drawRoad(state)}" width="100%" alt="A black Prado driving the Karakoram Highway from Skardu to a snowy Khunjerab Pass, past goats named after visitors"></a>
 
-<p align="center"><b><a href="${link("goat")}">Leave your goat by the road</a></b> · <a href="https://ali-awan.vercel.app/#work">Drive it yourself</a></p>`;
+<p align="center"><a href="${link("goat")}"><img src="assets/link-goat.svg" height="43" alt="Leave your goat"></a></p>`;
 
 export function render(state) {
-  drawRoad(state);
   let readme = readFileSync(file("README.md"), "utf8");
   for (const [name, html] of Object.entries({ eye: eyeSection(state), puzzle: puzzleSection(state), road: roadSection(state) })) {
     readme = readme.replace(new RegExp(`(<!-- ${name} -->)[\\s\\S]*?(<!-- /${name} -->)`), (_, a, b) => `${a}\n${html}\n${b}`);

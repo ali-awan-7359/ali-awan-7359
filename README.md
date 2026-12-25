@@ -16,6 +16,8 @@
 
 I'm Muhammad Ali Awan, Ali for short, a full-stack software engineer at Vereon Nexus. For my final year project I tracked eyes through a webcam to help detect dyslexia, which is why there's one looking at you.
 
+<a href="https://ali-awan.vercel.app/cv"><img src="assets/hire.svg" width="100%" alt="Hiring? Muhammad Ali Awan, full-stack software engineer in Islamabad. Read my CV."></a>
+
 <p align="center">
 <a href="https://ali-awan.vercel.app/work/dyslexia-eye-tracking"><img src="assets/tile-reading.svg" width="49%" alt="Spotting dyslexia with an ordinary webcam"></a>
 <a href="https://ali-awan.vercel.app/work/karakoram-trails"><img src="assets/tile-road.svg" width="49%" alt="Karakoram Trails, a travel website you drive through"></a>
@@ -27,33 +29,22 @@ I'm Muhammad Ali Awan, Ali for short, a full-stack software engineer at Vereon N
 
 <img src="assets/skills.svg" width="100%" alt="TypeScript, Next.js, React, Tailwind, Redux, Python, Kotlin, Node.js, Express, REST, SOAP, Elasticsearch, MongoDB, LLMs, machine learning, OpenCV">
 
-<h2 align="center">Your move</h2>
-
-<p align="center">Everyone who visits plays the same game. Capture all four black pawns. Only White moves, and only the knight can jump the gap.<br>Click a green marker and press <b>Create</b>. The board changes for everybody about half a minute later.</p>
-
 <!-- puzzle -->
-<p align="center">
-<img src="assets/board/light-bp.svg" width="76" height="76" align="top" alt="a6"><img src="assets/board/dark-bp.svg" width="76" height="76" align="top" alt="b6"><img src="assets/board/light-bp.svg" width="76" height="76" align="top" alt="c6"><img src="assets/board/dark-bp.svg" width="76" height="76" align="top" alt="d6"><br>
-<img src="assets/board/gap.svg" width="76" height="76" align="top" alt=""><img src="assets/board/gap.svg" width="76" height="76" align="top" alt=""><img src="assets/board/gap.svg" width="76" height="76" align="top" alt=""><img src="assets/board/gap.svg" width="76" height="76" align="top" alt=""><br>
-<img src="assets/board/light-wb.svg" width="76" height="76" align="top" alt="a4"><img src="assets/board/dark-wb.svg" width="76" height="76" align="top" alt="b4"><img src="assets/board/light-wb.svg" width="76" height="76" align="top" alt="c4"><img src="assets/board/dark-wb.svg" width="76" height="76" align="top" alt="d4"><br>
-<img src="assets/board/dark-wr.svg" width="76" height="76" align="top" alt="a3"><img src="assets/board/light-wr.svg" width="76" height="76" align="top" alt="b3"><img src="assets/board/dark-wr.svg" width="76" height="76" align="top" alt="c3"><a href="#pick-a-move"><img src="assets/board/light-empty-go.svg" width="76" height="76" align="top" alt="d3"></a><br>
-<img src="assets/board/light-wp.svg" width="76" height="76" align="top" alt="a2"><img src="assets/board/dark-wp.svg" width="76" height="76" align="top" alt="b2"><img src="assets/board/light-wp.svg" width="76" height="76" align="top" alt="c2"><img src="assets/board/dark-wr.svg" width="76" height="76" align="top" alt="d2"><br>
-<img src="assets/board/gap.svg" width="76" height="76" align="top" alt=""><img src="assets/board/gap.svg" width="76" height="76" align="top" alt=""><img src="assets/board/gap.svg" width="76" height="76" align="top" alt=""><img src="assets/board/light-wn.svg" width="76" height="76" align="top" alt="d1">
-</p>
+<p align="center"><img src="assets/top-1bf68be.svg" width="100%" align="top" alt="Your move. 24 moves from winning."><br>
+<img src="assets/board/side.svg" width="28%" align="top" alt=""><img src="assets/board/light-bp.svg" width="11%" align="top" alt="a6"><img src="assets/board/dark-bp.svg" width="11%" align="top" alt="b6"><img src="assets/board/light-bp.svg" width="11%" align="top" alt="c6"><img src="assets/board/dark-bp.svg" width="11%" align="top" alt="d6"><img src="assets/board/side.svg" width="28%" align="top" alt=""><br>
+<img src="assets/board/side.svg" width="28%" align="top" alt=""><img src="assets/board/gap.svg" width="11%" align="top" alt=""><img src="assets/board/gap.svg" width="11%" align="top" alt=""><img src="assets/board/gap.svg" width="11%" align="top" alt=""><img src="assets/board/gap.svg" width="11%" align="top" alt=""><img src="assets/board/side.svg" width="28%" align="top" alt=""><br>
+<img src="assets/board/side.svg" width="28%" align="top" alt=""><img src="assets/board/light-wb.svg" width="11%" align="top" alt="a4"><img src="assets/board/dark-wb.svg" width="11%" align="top" alt="b4"><img src="assets/board/light-wb.svg" width="11%" align="top" alt="c4"><img src="assets/board/dark-wb.svg" width="11%" align="top" alt="d4"><img src="assets/board/side.svg" width="28%" align="top" alt=""><br>
+<img src="assets/board/side.svg" width="28%" align="top" alt=""><img src="assets/board/dark-wr.svg" width="11%" align="top" alt="a3"><img src="assets/board/light-wr.svg" width="11%" align="top" alt="b3"><img src="assets/board/dark-wr.svg" width="11%" align="top" alt="c3"><a href="#pick-a-move"><img src="assets/board/light-empty-go.svg" width="11%" align="top" alt="d3"></a><img src="assets/board/side.svg" width="28%" align="top" alt=""><br>
+<img src="assets/board/side.svg" width="28%" align="top" alt=""><img src="assets/board/light-wp.svg" width="11%" align="top" alt="a2"><img src="assets/board/dark-wp.svg" width="11%" align="top" alt="b2"><img src="assets/board/light-wp.svg" width="11%" align="top" alt="c2"><img src="assets/board/dark-wr.svg" width="11%" align="top" alt="d2"><img src="assets/board/side.svg" width="28%" align="top" alt=""><br>
+<img src="assets/board/side.svg" width="28%" align="top" alt=""><img src="assets/board/gap.svg" width="11%" align="top" alt=""><img src="assets/board/gap.svg" width="11%" align="top" alt=""><img src="assets/board/gap.svg" width="11%" align="top" alt=""><img src="assets/board/light-wn.svg" width="11%" align="top" alt="d1"><img src="assets/board/side.svg" width="28%" align="top" alt=""><br>
+<img src="assets/bottom-155gsrc.svg" width="100%" align="top" alt="ali-awan-7359 moved last, d3 to d2. 4 pawns left. "></p>
 
-<p align="center">4 pawns left after 1 move. It can still be won in 24. <a href="https://github.com/ali-awan-7359">ali-awan-7359</a> moved last, d3 to d2.</p>
-
-<h4 align="center">Pick a move</h4>
-<p align="center"><a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=puzzle%3A%20c4d3&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile.">Bishop c4 to d3</a> · <a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=puzzle%3A%20c3d3&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile.">Rook c3 to d3</a> · <a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=puzzle%3A%20d2d3&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile.">Rook d2 to d3</a></p>
+<p align="center" id="pick-a-move"><a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=puzzle%3A%20c4d3&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile.">Bishop c4 to d3</a> · <a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=puzzle%3A%20c3d3&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile.">Rook c3 to d3</a> · <a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=puzzle%3A%20d2d3&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile.">Rook d2 to d3</a></p>
 <p align="center"><a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=puzzle%3A%20undo&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile.">Undo the last move</a> · <a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=puzzle%3A%20restart&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile.">Restart</a> · <a href="https://4pawnpuzzle.vercel.app">Play it alone</a></p>
 <!-- /puzzle -->
 
-<h2 align="center">Leave a goat</h2>
-
-<p align="center">This is the Karakoram Highway, from Skardu to the Chinese border. Your goat stands beside it with your name on it.</p>
-
 <!-- road -->
-<a href="https://ali-awan.vercel.app/#work"><img src="assets/road-4apwyc.svg" width="100%" alt="A black Prado driving the Karakoram Highway from Skardu to a snowy Khunjerab Pass, past goats named after visitors"></a>
+<a href="https://ali-awan.vercel.app/#work"><img src="assets/road-1wbcmbu.svg" width="100%" alt="A black Prado driving the Karakoram Highway from Skardu to a snowy Khunjerab Pass, past goats named after visitors"></a>
 
-<p align="center"><b><a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=goat&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile.">Leave your goat by the road</a></b> · <a href="https://ali-awan.vercel.app/#work">Drive it yourself</a></p>
+<p align="center"><a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=goat&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/link-goat.svg" height="43" alt="Leave your goat"></a></p>
 <!-- /road -->
