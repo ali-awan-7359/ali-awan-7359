@@ -27,6 +27,9 @@ function words(text, x, y, size, { fill = "#fff", weight = 500, end = false } = 
   return `<g fill="${fill}">${paths.join("")}</g>`;
 }
 
+const widthOf = (text, size) => [...text].reduce((sum, c) => sum + ((letters[500][c] ?? letters[500]["?"])[0] * size) / 100 - size * 0.012, 0);
+const middle = (text, x, y, size, options) => words(text, x - widthOf(text, size) / 2, y, size, options);
+
 const hash = (text) => [...text].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7).toString(36);
 
 /** Writes an image under a name taken from its contents, so nobody is shown a cached old one. */
@@ -50,7 +53,7 @@ export function apply(state, command, login) {
   }
   if (game === "goat") {
     state.goats = [...state.goats.filter((name) => name !== login), login].slice(-GOATS);
-    return "Your goat is on the Karakoram Highway. It stays until 12 newer goats turn up.";
+    return "Thanks for stopping by! A goat with your name on it is in the field now. It stays until 12 newer visitors turn up.";
   }
   if (value === "undo") {
     if (!state.moves.length) return "There's nothing to undo yet.";
@@ -78,76 +81,100 @@ export function apply(state, command, login) {
 const link = (title) =>
   `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent("Press Create and give it about half a minute. Then refresh my profile.")}`;
 
+/** Said next to every button that opens a form, because nobody expects one. */
+const HOW = "GitHub opens a form that's already filled in. Press <b>Create</b>, and it shows up here in about half a minute.";
+
 function eyeSection({ eye }) {
   const buttons = EYES.map((c) => `<a href="${link(`eye: ${c}`)}"><img src="assets/iris-${c}.svg" width="56" height="56" alt="Make it ${c}"></a>`).join("&nbsp;&nbsp;");
-  return `<a href="https://ali-awan.vercel.app"><img src="assets/eye-${eye.colour}.svg" width="100%" alt="Muhammad Ali Awan, full-stack software engineer. An eye opens, and you fall through its pupil into the Karakoram mountains."></a>
+  return `<a href="https://ali-awan.vercel.app"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/eye-${eye.colour}-still.webp"><img src="assets/eye-${eye.colour}.webp" width="100%" alt="I'm Ali Awan. I build full-stack web apps, and I once taught a webcam to follow eyes. An eye opens, and you fall through its pupil and drive a valley from dawn to moonlight."></picture></a>
 
-<p align="center">My eye is ${eye.colour} because ${person(eye.by)} picked it. Pick another:</p>
+<p align="center">My eye is ${eye.colour} because ${person(eye.by)} picked it. Click a colour to change it for everyone:</p>
 <p align="center">${buttons}</p>`;
 }
+
+// Whole pixels, so the squares meet without a seam.
+const SQUARE = 76;
+const piece = (name, alt) => `<img src="assets/board/${name}.svg" width="${SQUARE}" height="${SQUARE}" align="top" alt="${alt}">`;
+// GitHub links any bare picture to its own file. A named anchor stops that, so only real buttons can be clicked.
+const linked = (href, html) => (href ? `<a href="${href}">${html}</a>` : `<a name="board">${html}</a>`);
 
 function puzzleSection({ moves, solved }) {
   const board = boardAfter(moves);
   const legal = board.flatMap((_, from) => legalMoves(board, from).map((to) => ({ from, to })));
-  const side = `<img src="assets/board/side.svg" width="28%" align="top" alt="">`;
-  const rows = Array.from({ length: ROWS }, (_, r) =>
-    Array.from({ length: COLS }, (_, c) => {
-      const i = r * COLS + c;
-      if (isGap(i)) return `<img src="assets/board/gap.svg" width="11%" align="top" alt="">`;
-      const here = legal.filter(({ to }) => to === i);
-      const name = `${(r + c) % 2 ? "dark" : "light"}-${board[i] ?? "empty"}${here.length ? "-go" : ""}`;
-      const image = `<img src="assets/board/${name}.svg" width="11%" align="top" alt="${squareName(i)}">`;
-      if (!here.length) return image;
-      const href = here.length === 1 ? link(`puzzle: ${squareName(here[0].from)}${squareName(i)}`) : "#pick-a-move";
-      return `<a href="${href}">${image}</a>`;
-    }).join(""),
-  ).map((row) => side + row + side).join("<br>\n");
-
-  const options = legal.map(({ from, to }) =>
-    `<a href="${link(`puzzle: ${squareName(from)}${squareName(to)}`)}">${PIECES[board[from]]} ${squareName(from)} to ${squareName(to)}</a>`);
   const best = movesToWin(board);
   const left = pawnsLeft(board);
   const last = moves.at(-1);
-  const top = draw("top", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 300"><style>.n{transform-origin:1090px 120px;animation:n 2.6s ease-in-out infinite}@keyframes n{50%{transform:scale(1.07)}}@media (prefers-reduced-motion:reduce){.n{animation:none}}</style><path d="M0 300V20Q0 0 20 0H1260Q1280 0 1280 20V300Z" fill="#050505"/>${
-    words("Your move", 56, 138, 118, { weight: 700 })}${
-    words("One game, shared by everyone who visits.", 62, 194, 27)}${
-    words("Click a green marker, then press Create.", 62, 230, 27, { fill: "#a5dabb" })}<g class="n">${
-    words(best === null ? "?" : String(best), 1224, 150, 150, { weight: 700, fill: "#a5dabb", end: true })}</g>${
-    words(best === null ? "Stuck. Undo or restart." : best === 1 ? "move from winning" : "moves from winning", 1224, 194, 25, { end: true })}</svg>`);
+  const pawns = `${left} ${left === 1 ? "pawn" : "pawns"} left`;
   const news = [
     last ? `${last[2]} moved last, ${last[0]} to ${last[1]}.` : "Nobody has moved yet.",
-    `${left} ${left === 1 ? "pawn" : "pawns"} left.`,
-    solved ? `Solved ${solved.count} ${solved.count === 1 ? "time" : "times"}.` : "",
-  ].join(" ");
-  const bottom = draw("bottom", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 120"><path d="M0 0H1280V100Q1280 120 1260 120H20Q0 120 0 100Z" fill="#050505"/>${
-    words(news, 62, 74, 25)}${words("Only the knight can jump the gap.", 1224, 74, 25, { fill: "#a5dabb", end: true })}</svg>`);
+    solved ? `Solved ${solved.count} ${solved.count === 1 ? "time" : "times"} so far.` : "",
+  ].join(" ").trim();
+  const top = draw("top", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 250"><rect width="1280" height="250" rx="20" fill="#050505"/>${
+    words("Your move", 56, 138, 118, { weight: 700 })}${
+    words("One game, shared by everyone who visits. Click a piece that can move, or a green dot.", 62, 198, 27)}${
+    words(news, 1224, 124, 25, { fill: "#a5dabb", end: true })}</svg>`);
+  // The score sits in the missing row, and the controls in the three missing squares.
+  const count = best === null ? "Stuck. Undo or restart." : `${best} ${best === 1 ? "move" : "moves"} from winning`;
+  const score = draw("score", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100"><rect width="400" height="100" fill="#050505"/>${
+    middle(count, 200, 48, 27)}${middle(pawns, 200, 76, 20, { fill: "#a5dabb" })}</svg>`);
+  const controls = [
+    linked(moves.length && link("puzzle: undo"), piece(moves.length ? "undo" : "undo-off", "Undo the last move")),
+    linked(moves.length && link("puzzle: restart"), piece(moves.length ? "restart" : "restart-off", "Restart")),
+    linked("https://4pawnpuzzle.vercel.app", piece("alone", "Play it alone")),
+  ].join("");
 
-  return `<p align="center"><img src="${top}" width="100%" align="top" alt="Your move. ${best === null ? "It can't be won from here" : `${best} moves from winning`}."><br>
-${rows}<br>
-<img src="${bottom}" width="100%" align="top" alt="${news}"></p>
+  const rows = Array.from({ length: ROWS }, (_, r) => {
+    const squares = Array.from({ length: COLS }, (_, c) => {
+      const i = r * COLS + c;
+      if (isGap(i)) return "";
+      const here = legal.filter(({ to }) => to === i);
+      const image = piece(`${(r + c) % 2 ? "dark" : "light"}-${board[i] ?? "empty"}${here.length ? "-go" : ""}`, squareName(i));
+      // One possible move plays it. Several go to the list below.
+      const moves = legal.filter(({ from, to }) => from === i || to === i);
+      return linked(moves.length && (moves.length === 1 ? link(`puzzle: ${squareName(moves[0].from)}${squareName(moves[0].to)}`) : "#pick-a-move"), image);
+    }).join("");
+    if (!squares) return linked("", `<img src="${score}" width="${SQUARE * COLS}" height="${SQUARE}" align="top" alt="${count}. ${pawns}.">`);
+    return r === ROWS - 1 ? controls + squares : squares;
+  }).join("<br>\n");
+  const options = legal.map(({ from, to }) =>
+    `<a href="${link(`puzzle: ${squareName(from)}${squareName(to)}`)}">${PIECES[board[from]]} ${squareName(from)} to ${squareName(to)}</a>`);
 
-<p align="center" id="pick-a-move">${options.join(" · ")}</p>
-<p align="center">${moves.length ? `<a href="${link("puzzle: undo")}">Undo the last move</a> · <a href="${link("puzzle: restart")}">Restart</a> · ` : ""}<a href="https://4pawnpuzzle.vercel.app">Play it alone</a></p>`;
+  return `${linked("", `<img src="${top}" width="100%" alt="Your move. ${news}">`)}
+
+<p align="center">${rows}</p>
+
+<p align="center" id="pick-a-move">Moves you can make: ${options.join(" · ")}</p>
+<p align="center">${HOW}</p>`;
 }
+
+// Where goats stand in the meadow, from the front row back: x, y of their feet, and size.
+const SPOTS = [
+  [560, 522, 128], [380, 518, 126], [738, 512, 124],
+  [470, 452, 106], [650, 448, 104], [318, 446, 104],
+  [560, 392, 86], [396, 388, 84], [716, 382, 82],
+  [476, 340, 68], [630, 338, 66], [1100, 320, 62],
+];
+const inline = (name, type) => `data:image/${type};base64,${readFileSync(file(`play/${name}`)).toString("base64")}`;
 
 function drawRoad(state) {
-  const goats = state.goats.map((login, n) => {
-    const x = 120 + (n % 6) * 208;
-    const y = n < 6 ? 44 : 276;
-    const label = login.length > 15 ? `${login.slice(0, 14)}…` : login;
-    return `<g transform="translate(${x} ${y})"><g class="graze" style="animation-delay:-${(n * 1.3).toFixed(1)}s"><use href="#goat" transform="rotate(${n % 2 ? 70 : -75}) scale(1.5)"/></g><text y="40"${x > 1050 ? ' class="night"' : ""}>${label}</text></g>`;
-  }).join("");
-  const count = state.goats.length;
-  const title = `<rect y="-170" width="1280" height="170" fill="#050505"/>${
-    words("Leave a goat", 56, -64, 96, { weight: 700 })}${
-    words("It stands by the Karakoram Highway with your name on it.", 62, -22, 25, { fill: "#a5dabb" })}${
-    words(`${count} of ${GOATS} here`, 1224, -64, 40, { end: true })}`;
-  return draw("road", readFileSync(file("play/road.svg"), "utf8").replace("<!--goats-->", goats).replace("<!--title-->", title));
+  // The newest goat gets the best spot, and the ones at the back are drawn first.
+  const goats = state.goats.toReversed().map((login, n) => {
+    const [x, y, size] = SPOTS[n];
+    const label = login.length > 15 ? `${login.slice(0, 14)}~` : login;
+    const text = 9 + size * 0.075;
+    const wide = widthOf(label, text) + 18;
+    return `<g transform="translate(${x} ${y})"><ellipse cx="4" cy="-2" rx="${size * 0.3}" ry="${size * 0.06}" fill="#0a1a05" opacity=".45"/><use class="g" style="animation-delay:-${(n * 1.3).toFixed(1)}s" href="#${n % 2 ? "b" : "a"}" transform="translate(${-size / 2} ${-size * 0.86}) scale(${size / 240})"/><rect x="${-wide / 2}" y="${2 + size * 0.02}" width="${wide}" height="${text * 1.55}" rx="${text * 0.78}" fill="#050505" opacity=".82"/>${middle(label, 0, 2 + size * 0.02 + text * 1.13, text)}</g>`;
+  }).reverse().join("");
+  return draw("road", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560"><style>.g image{animation:g 5s ease-in-out infinite;animation-delay:inherit;transform-origin:120px 200px}@keyframes g{0%,55%,100%{transform:none}65%,85%{transform:rotate(-5deg) translateY(3px)}}@media (prefers-reduced-motion:reduce){.g image{animation:none}}</style><defs><clipPath id="c"><rect width="1280" height="560" rx="20"/></clipPath><linearGradient id="s" x2="0" y2="1"><stop stop-color="#050505" stop-opacity=".88"/><stop offset="1" stop-color="#050505" stop-opacity="0"/></linearGradient><g id="a"><image width="240" height="240" href="${inline("goat-a.webp", "webp")}"/></g><g id="b"><image width="240" height="240" href="${inline("goat-b.webp", "webp")}"/></g></defs><g clip-path="url(#c)"><image width="1280" height="560" href="${inline("meadow.jpg", "jpeg")}"/><rect width="1280" height="250" fill="url(#s)"/>${goats}${
+    words("Say hi", 56, 116, 104, { weight: 700 })}${
+    words("Add yourself, and a goat with your name joins the field.", 62, 162, 27, { fill: "#a5dabb" })}${
+    words(state.goats.length === 1 ? "1 visitor here" : state.goats.length < GOATS ? `${state.goats.length} visitors here` : `The last ${GOATS} visitors`, 1224, 116, 40, { end: true })}</g></svg>`);
 }
 
-const roadSection = (state) => `<a href="https://ali-awan.vercel.app/#work"><img src="${drawRoad(state)}" width="100%" alt="A black Prado driving the Karakoram Highway from Skardu to a snowy Khunjerab Pass, past goats named after visitors"></a>
+const roadSection = (state) => `<a href="${link("goat")}"><img src="${drawRoad(state)}" width="100%" alt="Say hi. Add yourself, and a goat with your name joins the field. Here now: ${state.goats.join(", ")}"></a>
 
-<p align="center"><a href="${link("goat")}"><img src="assets/link-goat.svg" height="43" alt="Leave your goat"></a></p>`;
+<p align="center"><a href="${link("goat")}"><img src="assets/link-goat.svg" height="43" alt="Add me to the field"></a></p>
+<p align="center">This is my guestbook. ${HOW}</p>`;
 
 export function render(state) {
   let readme = readFileSync(file("README.md"), "utf8");
