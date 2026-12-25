@@ -54,7 +54,7 @@ const link = (title) =>
 
 function eyeSection({ eye }) {
   const buttons = EYES.map((c) => `<a href="${link(`eye: ${c}`)}"><img src="assets/iris-${c}.svg" width="56" height="56" alt="Make it ${c}"></a>`).join("&nbsp;&nbsp;");
-  return `<a href="https://ali-awan.vercel.app"><img src="assets/eye-${eye.colour}.svg" width="100%" alt="An eye that looks around and blinks, with Muhammad Ali Awan written in the pupil"></a>
+  return `<a href="https://ali-awan.vercel.app"><img src="assets/eye-${eye.colour}.svg" width="100%" alt="Muhammad Ali Awan, full-stack software engineer. An eye opens, and you fall through its pupil into the Karakoram mountains."></a>
 
 <p align="center">My eye is ${eye.colour} because ${person(eye.by)} picked it. Pick another:</p>
 <p align="center">${buttons}</p>`;
