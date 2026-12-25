@@ -1,7 +1,7 @@
 <!-- eye -->
-<a href="https://ali-awan.vercel.app"><img src="assets/eye-green.svg" width="100%" alt="Muhammad Ali Awan, full-stack software engineer. An eye opens, and you fall through its pupil into the Karakoram mountains."></a>
+<a href="https://ali-awan.vercel.app"><img src="assets/eye-blue.svg" width="100%" alt="Muhammad Ali Awan, full-stack software engineer. An eye opens, and you fall through its pupil into the Karakoram mountains."></a>
 
-<p align="center">My eye is green because <a href="https://github.com/ali-awan-7359">ali-awan-7359</a> picked it. Pick another:</p>
+<p align="center">My eye is blue because <a href="https://github.com/ali-awan-7359">ali-awan-7359</a> picked it. Pick another:</p>
 <p align="center"><a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=eye%3A%20green&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/iris-green.svg" width="56" height="56" alt="Make it green"></a>&nbsp;&nbsp;<a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=eye%3A%20blue&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/iris-blue.svg" width="56" height="56" alt="Make it blue"></a>&nbsp;&nbsp;<a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=eye%3A%20hazel&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/iris-hazel.svg" width="56" height="56" alt="Make it hazel"></a>&nbsp;&nbsp;<a href="https://github.com/ali-awan-7359/ali-awan-7359/issues/new?title=eye%3A%20brown&body=Press%20Create%20and%20give%20it%20about%20half%20a%20minute.%20Then%20refresh%20my%20profile."><img src="assets/iris-brown.svg" width="56" height="56" alt="Make it brown"></a></p>
 <!-- /eye -->
 
