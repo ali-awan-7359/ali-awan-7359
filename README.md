@@ -12,15 +12,11 @@ For my final year project I tracked eyes through a webcam to help detect dyslexi
   <tr>
     <td width="50%" valign="top">
       <a href="https://ali-awan.vercel.app/work/dyslexia-eye-tracking"><img src="assets/dyslexia-eye-tracking.jpg" alt="Spotting dyslexia with a webcam"></a>
+    </td>
+    <td width="50%" valign="middle">
       <h3>Spotting dyslexia with a webcam</h3>
       <p>Follows a reader's eyes through an ordinary webcam and uses machine learning to help detect dyslexia.</p>
       <p><a href="https://ali-awan.vercel.app/work/dyslexia-eye-tracking">How it works</a> · <a href="https://github.com/ali-awan-7359/eyegazeFYP">Early script</a></p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://ali-awan.vercel.app/work/elite-cars-sales-os"><img src="assets/elite-cars-sales-os.jpg" alt="Elite Cars Sales OS"></a>
-      <h3>Elite Cars Sales OS</h3>
-      <p>Finds and contacts sales leads for a chauffeur company. The hard part was teaching it when not to send.</p>
-      <p><a href="https://ali-awan.vercel.app/work/elite-cars-sales-os">How it works</a> · <a href="https://github.com/ali-awan-7359/elitecarsmyCRM">Code</a></p>
     </td>
   </tr>
   <tr>
