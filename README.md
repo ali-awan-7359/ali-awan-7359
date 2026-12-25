@@ -14,9 +14,13 @@
 <a href="https://instagram.com/ali__awan__"><img src="assets/link-instagram.svg" height="43" alt="Instagram"></a>
 </p>
 
-I'm Muhammad Ali Awan, Ali for short, a full-stack software engineer at Vereon Nexus. For my final year project I tracked eyes through a webcam to help detect dyslexia, which is why there's one looking at you.
+I'm Muhammad Ali Awan, Ali for short, a full-stack software engineer at Vereon Nexus. For my final year project I tracked eyes through a webcam to help detect dyslexia, which is why there's one looking at you. That project grew into [Gaze](https://github.com/ali-awan-7359/gaze), which shows any website what its visitors actually read.
 
 <a href="https://ali-awan.vercel.app/cv"><img src="assets/hire.svg" width="100%" alt="Hiring? Muhammad Ali Awan, full-stack software engineer in Islamabad. Read my CV."></a>
+
+<a href="https://ali-awan.vercel.app/work/gaze"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-gaze-still.webp"><img src="assets/tile-gaze.webp" width="100%" alt="Gaze turns a webcam into a reading heatmap. An eye reads the words 'See what people actually read' and leaves heat on each one."></picture></a>
+
+<p align="center"><a href="https://gaze-roan-pi.vercel.app/try">Try Gaze on your own eyes</a> · <a href="https://github.com/ali-awan-7359/gaze">Gaze code</a></p>
 
 <p align="center">
 <a href="https://ali-awan.vercel.app/work/dyslexia-eye-tracking"><img src="assets/tile-reading.svg" width="49%" alt="Spotting dyslexia with an ordinary webcam"></a>
