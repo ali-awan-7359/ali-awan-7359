@@ -25,7 +25,7 @@ I'm Muhammad Ali Awan, Ali for short, a full-stack software engineer at Vereon N
 <p align="center">
 <a href="https://ali-awan.vercel.app/work/dyslexia-eye-tracking"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-letters-still.webp"><img src="assets/tile-letters.webp" width="49%" alt="Spotting dyslexia with an ordinary webcam: a sentence of drifting letters settles until you can read it"></picture></a>
 <a href="https://ali-awan.vercel.app/work/karakoram-trails"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-karakoram-still.webp"><img src="assets/tile-karakoram.webp" width="49%" alt="Karakoram Trails, a travel website you drive through"></picture></a>
-<a href="https://ali-awan.vercel.app/work/4-pawn-puzzle"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-board-still.webp"><img src="assets/tile-board.webp" width="49%" alt="4 Pawn Puzzle on a floating stone board, playing its shortest solution of 25 moves"></picture></a>
+<a href="https://ali-awan.vercel.app/work/4-pawn-puzzle"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-puzzle-still.webp"><img src="assets/tile-puzzle.webp" width="49%" alt="4 Pawn Puzzle: a carved stone knight under the northern lights, then the board turning as the solver plays, and the knight shattering black pawns"></picture></a>
 <a href="https://ali-awan.vercel.app"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-lens-still.webp"><img src="assets/tile-lens.webp" width="49%" alt="This lens has a road in it: my portfolio, a 3D drive from dawn to the moon"></picture></a>
 </p>
 
