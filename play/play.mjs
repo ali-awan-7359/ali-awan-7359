@@ -93,11 +93,47 @@ function lensSection({ lens }) {
 <p align="center">${buttons}</p>`;
 }
 
-// Whole pixels, so the squares meet without a seam.
-const SQUARE = 76;
-const piece = (name, alt) => `<img src="assets/board/${name}.svg" width="${SQUARE}" height="${SQUARE}" align="top" alt="${alt}">`;
 // GitHub links any bare picture to its own file. A named anchor stops that, so only real buttons can be clicked.
 const linked = (href, html) => (href ? `<a href="${href}">${html}</a>` : `<a name="board">${html}</a>`);
+const inline = (name, type) => `data:image/${type};base64,${readFileSync(file(`play/${name}`)).toString("base64")}`;
+
+// The size of a square's picture. A phone gets three quarters of it, and both are whole pixels, so the squares meet without a seam.
+const WIDE = 100, TALL = 125, GAP = 75, PHONE = 0.76;
+const image = (name, width = WIDE, height = TALL) => `<image width="${width}" height="${height}" href="${inline(`board/${name}.webp`, "webp")}"/>`;
+
+const STYLE = `<style>.f{animation:f 6s ease-in-out infinite}.h{animation:h 3.2s infinite}.a{animation:a 1.6s ease-in-out infinite}.b{animation:b 1.6s ease-in-out infinite}.d{animation:d .9s .5s}@keyframes f{0%,100%{transform:translateY(1.5px)}50%{transform:translateY(-2.5px)}}@keyframes h{0%,55%,100%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.4,1)}70%{transform:translateY(-8px);animation-timing-function:cubic-bezier(.6,0,.8,.3)}82%{transform:none;animation-timing-function:ease-out}89%{transform:translateY(-2px);animation-timing-function:ease-in}94%{transform:none}}@keyframes a{0%,100%{transform:translateY(-7px)}50%{transform:translateY(5px)}}@keyframes b{0%,100%{opacity:.4}50%{opacity:1}}@keyframes d{0%{transform:none;animation-timing-function:ease-out}30%{transform:translateY(-10px);animation-timing-function:ease-in}60%{transform:none;animation-timing-function:ease-out}76%{transform:translateY(-4px);animation-timing-function:ease-in}100%{transform:none}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>`;
+
+/** A picture of part of the board, at both sizes. */
+function slab(name, width, height, body, alt) {
+  const svg = (scale) => `<svg xmlns="http://www.w3.org/2000/svg" width="${width * scale}" height="${height * scale}" viewBox="0 0 ${width} ${height}">${body}</svg>`;
+  return `<picture><source media="(max-width: 600px)" srcset="${draw(`${name}s`, svg(PHONE))}"><img src="${draw(name, svg(1))}" align="top" alt="${alt}"></picture>`;
+}
+
+/** One square: a stone adrift over the clouds, with whatever stands on it. */
+function square(i, { man, movable, target, landed }) {
+  const name = squareName(i);
+  const pale = (Math.floor(i / COLS) + (i % COLS)) % 2 === 0;
+  const colour = target && man ? "#ff6a48" : pale ? "#12805c" : "#a5dabb";
+  // Every stone drifts in its own time.
+  const drift = `style="animation-duration:${5 + ((i * 7) % 5) * 0.6}s;animation-delay:-${(i * 1.7) % 6}s"`;
+  const stone = `x="6" y="33.5" width="88" height="77" rx="2.5"`;
+  const lit = movable || target ? `<rect class="b" ${stone} fill="${colour}" fill-opacity=".28" stroke="${colour}" stroke-width="4"/>` : "";
+  const arrow = target && !man ? `<path class="a" d="M36 58L50 73L64 58" fill="none" stroke="${colour}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` : "";
+  const piece = man ? `<g class="${landed ? "d" : movable ? "h" : ""}"${movable && !landed ? ` style="animation-delay:-${(i * 0.9) % 3.2}s"` : ""}>${image(man)}</g>` : "";
+  return slab(name, WIDE, TALL, `${STYLE}${image(`bg-${name}`)}<g class="f" ${drift}>${image(`stone-${name}`)}${lit}${arrow}${piece}</g>`, `${name}${man ? `, ${man[0] === "w" ? "white" : "black"} ${PIECES[`w${man[1]}`].toLowerCase()}` : ""}${movable ? ", can move" : target ? ", can be moved to" : ""}`);
+}
+
+const ICONS = {
+  undo: `<path d="M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10"/>`,
+  restart: `<path d="M19 12a7 7 0 1 1-2.2-5.1M17.5 3v4.5H13"/>`,
+  solo: `<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/>`,
+};
+
+/** A button in one of the three missing squares. */
+function control(name, under, label, { on = true, bright = false } = {}) {
+  const ink = bright ? "#050505" : "#fff";
+  return slab(name, WIDE, TALL, `${STYLE}${image(`bg-${under}`)}<g class="f" style="animation-delay:-${name.length}s" opacity="${on ? 1 : 0.4}"><rect x="8" y="25" width="84" height="80" rx="10" fill="${bright ? "#a5dabb" : "#050505"}" fill-opacity="${bright ? 1 : 0.72}" stroke="#a5dabb" stroke-opacity="${bright ? 0 : 0.45}"/><g transform="translate(32 34) scale(1.5)" fill="none" color="${ink}" stroke="${ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</g>${middle(label, 50, 92, 15, { fill: ink })}</g>`, label);
+}
 
 function puzzleSection({ moves, solved }) {
   const board = boardAfter(moves);
@@ -112,29 +148,32 @@ function puzzleSection({ moves, solved }) {
   ].join(" ").trim();
   const top = draw("top", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 250"><rect width="1280" height="250" rx="20" fill="#050505"/>${
     words("Your move", 56, 138, 118, { weight: 700 })}${
-    words("One game, shared by everyone who visits. Click a piece that can move, or a green dot.", 62, 198, 27)}${
+    words("One game, shared by everyone who visits. Click a piece that hops, or a square with an arrow.", 62, 198, 27)}${
     words(news, 1224, 124, 25, { fill: "#a5dabb", end: true })}</svg>`);
   // The score sits in the missing row, and the controls in the three missing squares.
   const count = best === null ? "Stuck. Undo or restart." : `${best} ${best === 1 ? "move" : "moves"} from winning`;
-  const score = draw("score", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100"><rect width="400" height="100" fill="#050505"/>${
-    middle(count, 200, 48, 27)}${middle(pawns, 200, 76, 20, { fill: "#a5dabb" })}</svg>`);
+  const score = slab("score", WIDE * COLS, GAP, `${STYLE}${image("bg-5", WIDE * COLS, GAP)}<g class="f">${image("chips", WIDE * COLS, GAP)}</g>${middle(count, 200, 38, 25)}${middle(pawns, 200, 62, 18, { fill: "#a5dabb" })}`, `${count}. ${pawns}.`);
   const controls = [
-    linked(moves.length && link("puzzle: undo"), piece(moves.length ? "undo" : "undo-off", "Undo the last move")),
-    linked(moves.length && link("puzzle: restart"), piece(moves.length ? "restart" : "restart-off", "Restart")),
-    linked("https://4pawnpuzzle.vercel.app", piece("alone", "Play it alone")),
+    linked(moves.length && link("puzzle: undo"), control("undo", "a1", "Undo", { on: moves.length > 0 })),
+    linked(moves.length && link("puzzle: restart"), control("restart", "b1", "Restart", { on: moves.length > 0 })),
+    linked("https://4pawnpuzzle.vercel.app", control("solo", "c1", "Play solo", { bright: true })),
   ].join("");
 
   const rows = Array.from({ length: ROWS }, (_, r) => {
     const squares = Array.from({ length: COLS }, (_, c) => {
       const i = r * COLS + c;
       if (isGap(i)) return "";
-      const here = legal.filter(({ to }) => to === i);
-      const image = piece(`${(r + c) % 2 ? "dark" : "light"}-${board[i] ?? "empty"}${here.length ? "-go" : ""}`, squareName(i));
       // One possible move plays it. Several go to the list below.
-      const moves = legal.filter(({ from, to }) => from === i || to === i);
-      return linked(moves.length && (moves.length === 1 ? link(`puzzle: ${squareName(moves[0].from)}${squareName(moves[0].to)}`) : "#pick-a-move"), image);
+      const choices = legal.filter(({ from, to }) => from === i || to === i);
+      const picture = square(i, {
+        man: board[i],
+        movable: legal.some(({ from }) => from === i),
+        target: legal.some(({ to }) => to === i),
+        landed: last && cell(last[1]) === i,
+      });
+      return linked(choices.length && (choices.length === 1 ? link(`puzzle: ${squareName(choices[0].from)}${squareName(choices[0].to)}`) : "#pick-a-move"), picture);
     }).join("");
-    if (!squares) return linked("", `<img src="${score}" width="${SQUARE * COLS}" height="${SQUARE}" align="top" alt="${count}. ${pawns}.">`);
+    if (!squares) return linked("", score);
     return r === ROWS - 1 ? controls + squares : squares;
   }).join("<br>\n");
   const options = legal.map(({ from, to }) =>
@@ -155,7 +194,6 @@ const SPOTS = [
   [560, 392, 86], [396, 388, 84], [716, 382, 82],
   [476, 340, 68], [630, 338, 66], [1100, 320, 62],
 ];
-const inline = (name, type) => `data:image/${type};base64,${readFileSync(file(`play/${name}`)).toString("base64")}`;
 
 function drawRoad(state) {
   // The newest goat gets the best spot, and the ones at the back are drawn first.
