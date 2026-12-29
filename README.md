@@ -14,13 +14,17 @@
 <a href="https://instagram.com/ali__awan__"><img src="assets/link-instagram.svg" height="43" alt="Instagram"></a>
 </p>
 
-I'm Muhammad Ali Awan, Ali for short, a full-stack software engineer at Vereon Nexus. For my final year project I tracked eyes through a webcam to help detect dyslexia, which is why my portfolio opens on a camera lens. That project grew into [Gaze](https://github.com/ali-awan-7359/gaze), which shows any website what its visitors actually read.
+I'm Muhammad Ali Awan, Ali for short, a full-stack software engineer at Vereon Nexus. For my final year project I tracked eyes through a webcam to help detect dyslexia, which is why my portfolio opens on a camera lens. That project grew into [Gaze](https://github.com/ali-awan-7359/gaze), which shows any website what its visitors actually read. My newest is [Steps](https://github.com/ali-awan-7359/Steps), a free step counter app where your daily walk takes you to K2, along the Camino or around the Moon. No ads, no account, no subscription.
 
 <a href="https://ali-awan.vercel.app/cv"><img src="assets/hiring.webp" width="100%" alt="Hiring? Muhammad Ali Awan, full-stack software engineer in Islamabad. Read my CV."></a>
 
 <a href="https://ali-awan.vercel.app/work/gaze"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-heat-still.webp"><img src="assets/tile-heat.webp" width="100%" alt="Gaze turns a webcam into a reading heatmap: a curved wall of text where the words being read light up, under the words 'See what people actually read'."></picture></a>
 
 <p align="center"><a href="https://gaze-roan-pi.vercel.app/try">Try Gaze on your own eyes</a> · <a href="https://github.com/ali-awan-7359/gaze">Gaze code</a></p>
+
+<a href="https://ali-awan.vercel.app/work/steps"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-steps-still.webp"><img src="assets/tile-steps.webp" width="100%" alt="Steps, a free step counter for Android and iPhone: a hiker leaves orange footprints up the Baltoro Glacier, then the whole walk to K2 Base Camp is drawn day by day, 15 days in all"></picture></a>
+
+<p align="center"><a href="https://github.com/ali-awan-7359/Steps/releases/latest">Get Steps for Android</a> · <a href="https://github.com/ali-awan-7359/Steps">Steps code</a></p>
 
 <p align="center">
 <a href="https://ali-awan.vercel.app/work/dyslexia-eye-tracking"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-letters-still.webp"><img src="assets/tile-letters.webp" width="49%" alt="Spotting dyslexia with an ordinary webcam: a sentence of drifting letters settles until you can read it"></picture></a>
@@ -35,7 +39,7 @@ I rebuilt three of these in 3D:
 - **[4 Pawn Puzzle](https://4pawnpuzzle.vercel.app)** is now a broken stone board floating under the northern lights. Turn it, change the sky, and shatter all four pawns. If you're stuck, it plays you a shortest solution from wherever you are, or tells you it's too late. [Code](https://github.com/ali-awan-7359/4PawnPuzzle)
 - **[My portfolio](https://ali-awan.vercel.app)** is one long drive from dawn to moonlight, with a world for each project along the way. [Code](https://github.com/ali-awan-7359/portfolio)
 
-<a href="https://ali-awan.vercel.app/cv"><img src="assets/skills-strip.svg" width="100%" alt="TypeScript, Next.js, React, Tailwind, Redux, Python, Kotlin, Node.js, Express, REST, SOAP, Elasticsearch, MongoDB, LLMs, machine learning, OpenCV"></a>
+<a href="https://ali-awan.vercel.app/cv"><img src="assets/skills-strip.svg" width="100%" alt="TypeScript, Next.js, React, Tailwind, Redux, Python, Kotlin, Flutter, Node.js, Express, REST, SOAP, Elasticsearch, MongoDB, LLMs, machine learning, OpenCV"></a>
 
 <!-- puzzle -->
 <a name="board"><img src="assets/top-lj532t.svg" width="100%" alt="Your move. ali-awan-7359 moved last, c3 to d3."></a>
