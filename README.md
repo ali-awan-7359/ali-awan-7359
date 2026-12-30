@@ -37,7 +37,7 @@ I rebuilt three of these in 3D:
 
 - **[Karakoram Trails](https://tourism-website-five-chi.vercel.app)** is a travel website you scroll through at the wheel of a Prado, up the Karakoram Highway past mountains shaped from real elevation data. Where the road forks, you choose the way, and the trip you end up with becomes a WhatsApp message to the guide. [Code](https://github.com/ali-awan-7359/tourismWebsite)
 - **[4 Pawn Puzzle](https://4pawnpuzzle.vercel.app)** is now a broken stone board floating under the northern lights. Turn it, change the sky, and shatter all four pawns. If you're stuck, it plays you a shortest solution from wherever you are, or tells you it's too late. [Code](https://github.com/ali-awan-7359/4PawnPuzzle)
-- **[My portfolio](https://ali-awan.vercel.app)** is one long drive from dawn to moonlight, with a world for each project along the way. [Code](https://github.com/ali-awan-7359/portfolio)
+- **[My portfolio](https://ali-awan.vercel.app)** is a drive from dawn to moonlight, with a strip of film in the middle. Pick a frame, the eye blinks, and you're inside that project's world. [All my projects](https://ali-awan.vercel.app/work) · [Code](https://github.com/ali-awan-7359/portfolio)
 
 <a href="https://ali-awan.vercel.app/cv"><img src="assets/skills-strip.svg" width="100%" alt="TypeScript, Next.js, React, Tailwind, Redux, Python, Kotlin, Flutter, Node.js, Express, REST, SOAP, Elasticsearch, MongoDB, LLMs, machine learning, OpenCV"></a>
 
