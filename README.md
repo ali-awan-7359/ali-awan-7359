@@ -14,9 +14,9 @@
 <a href="https://instagram.com/ali__awan__"><img src="assets/link-instagram.svg" height="43" alt="Instagram"></a>
 </p>
 
-I'm Muhammad Ali Awan, Ali for short, a full-stack software engineer at Vereon Nexus. For my final year project I tracked eyes through a webcam to help detect dyslexia, which is why [the 3D version of my portfolio](https://ali-awan.vercel.app/drive) opens on a camera lens. That project grew into [Gaze](https://github.com/ali-awan-7359/gaze), which shows any website what its visitors actually read. [Steps](https://github.com/ali-awan-7359/Steps) is a free step counter app where your daily walk takes you to K2, along the Camino or around the Moon.
+I'm Muhammad Ali Awan, Ali for short, a full-stack software engineer in Islamabad. I build web apps from the screens people use to the APIs and search behind them. Right now I do that at Vereon Nexus for a UK client, in TypeScript, Next.js and Kotlin.
 
-My newest is **[Chess Openings](https://chessopens.vercel.app)**. Learn 3,865 openings, play a friend or one of twelve bots, then have every move of the game reviewed. Bruno takes anything he can reach, Echo copies your moves, and the last bot is Stockfish with no limits. It's all free, with no account. [How I built it](https://ali-awan.vercel.app/work/chess-openings) · [Code](https://github.com/ali-awan-7359/chessOpenings)
+For my final year project I tracked eyes through a webcam to help detect dyslexia, which is why [the 3D version of my portfolio](https://ali-awan.vercel.app/drive) opens on a camera lens. That project grew into Gaze, the first one below.
 
 <a href="https://ali-awan.vercel.app/cv"><img src="assets/hiring.webp" width="100%" alt="Hiring? Muhammad Ali Awan, full-stack software engineer in Islamabad. Read my CV."></a>
 
@@ -28,6 +28,10 @@ My newest is **[Chess Openings](https://chessopens.vercel.app)**. Learn 3,865 op
 
 <p align="center"><a href="https://github.com/ali-awan-7359/Steps/releases/latest">Get Steps for Android</a> · <a href="https://github.com/ali-awan-7359/Steps">Steps code</a></p>
 
+<a href="https://ali-awan.vercel.app/work/chess-openings"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-openings-still.webp"><img src="assets/tile-openings.webp" width="100%" alt="Chess Openings, 3,865 to learn, free: a cherry tree grows from the opening book behind a chess board, then a Ruy Lopez is played and its branch lights up"></picture></a>
+
+<p align="center"><a href="https://chessopens.vercel.app">Learn an opening</a> · <a href="https://chessopens.vercel.app/play">Play a bot or a friend</a> · <a href="https://chessopens.vercel.app/review">Get a game reviewed</a> · <a href="https://github.com/ali-awan-7359/chessOpenings">Chess Openings code</a></p>
+
 <p align="center">
 <a href="https://ali-awan.vercel.app/work/dyslexia-eye-tracking"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-letters-still.webp"><img src="assets/tile-letters.webp" width="49%" alt="Spotting dyslexia with an ordinary webcam: a sentence of drifting letters settles until you can read it"></picture></a>
 <a href="https://ali-awan.vercel.app/work/karakoram-trails"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-karakoram-still.webp"><img src="assets/tile-karakoram.webp" width="49%" alt="Karakoram Trails, a travel website you drive through"></picture></a>
@@ -35,8 +39,9 @@ My newest is **[Chess Openings](https://chessopens.vercel.app)**. Learn 3,865 op
 <a href="https://ali-awan.vercel.app/drive"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tile-lens-still.webp"><img src="assets/tile-lens.webp" width="49%" alt="This lens has a road in it: my portfolio, a 3D drive from dawn to the moon"></picture></a>
 </p>
 
-I rebuilt three of these in 3D:
+A little more about some of these:
 
+- **[Chess Openings](https://chessopens.vercel.app)** is my newest. Learn an opening, play a friend or one of twelve bots, then have every move of the game reviewed. Bruno takes anything he can reach, Echo copies your moves, and the last bot is Stockfish with no limits. It's all free, with no account.
 - **[Karakoram Trails](https://tourism-website-five-chi.vercel.app)** is a travel website you scroll through at the wheel of a Prado, up the Karakoram Highway past mountains shaped from real elevation data. Where the road forks, you choose the way, and the trip you end up with becomes a WhatsApp message to the guide. [Code](https://github.com/ali-awan-7359/tourismWebsite)
 - **[4 Pawn Puzzle](https://4pawnpuzzle.vercel.app)** is now a broken stone board floating under the northern lights. Turn it, change the sky, and shatter all four pawns. If you're stuck, it plays you a shortest solution from wherever you are, or tells you it's too late. [Code](https://github.com/ali-awan-7359/4PawnPuzzle)
 - **[My portfolio](https://ali-awan.vercel.app)** is short if you're in a hurry. If you're not, [take the drive](https://ali-awan.vercel.app/drive): one 3D road from dawn to moonlight, with a world for each project. In the newest one, the chess opening book grows into a cherry tree. [All my projects](https://ali-awan.vercel.app/work) · [Code](https://github.com/ali-awan-7359/portfolio)
