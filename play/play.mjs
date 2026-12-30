@@ -87,7 +87,7 @@ const HOW = "GitHub opens a form that's already filled in. Press <b>Create</b>, 
 
 function lensSection({ lens }) {
   const buttons = COLOURS.map((c) => `<a href="${link(`lens: ${c}`)}"><img src="assets/bead-${c}.svg" width="56" height="56" alt="Make it ${c}"></a>`).join("&nbsp;&nbsp;");
-  return `<a href="https://ali-awan.vercel.app/drive"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/lens-${lens.colour}-still.webp"><img src="assets/lens-${lens.colour}.webp" width="100%" alt="I'm Ali Awan. I build full-stack web apps, and I once taught a webcam to follow eyes. You go through a camera lens into a mountain valley, past a giant chess board, a wall of text, a sentence that won't hold still and a drive through the Karakoram, and end at the moon."></picture></a>
+  return `<a href="https://ali-awan.vercel.app/drive"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/lens-${lens.colour}-still.webp"><img src="assets/lens-${lens.colour}.webp" width="100%" alt="I'm Ali Awan. I build full-stack web apps, and I once taught a webcam to follow eyes. You go through a camera lens into a mountain valley, past a giant chess board, a wall of text, a sentence that won't hold still, a cherry tree growing out of a chess board and a drive through the Karakoram, and end at the moon."></picture></a>
 
 <p align="center">This lens is ${lens.colour} because ${person(lens.by)} picked it. Click a colour to change it for everyone:</p>
 <p align="center">${buttons}</p>`;
