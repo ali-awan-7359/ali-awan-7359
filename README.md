@@ -14,7 +14,7 @@
 <a href="https://instagram.com/ali__awan__"><img src="assets/link-instagram.svg" height="43" alt="Instagram"></a>
 </p>
 
-I'm Muhammad Ali Awan, Ali for short, a full-stack software engineer in Islamabad. I build web apps from the screens people use to the APIs and search behind them. Right now I do that at Vereon Nexus for a UK client, in TypeScript, Next.js and Kotlin.
+I'm Muhammad Ali Awan, Ali for short, a full-stack software engineer in Islamabad. I build web apps from the screens people use to the APIs and search behind them. Most recently I did that at Vereon Nexus for a UK client, in TypeScript, Next.js and Kotlin.
 
 For my final year project I tracked eyes through a webcam to help detect dyslexia, which is why [the 3D version of my portfolio](https://ali-awan.vercel.app/drive) opens on a camera lens. That project grew into Gaze, the first one below.
 
